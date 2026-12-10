@@ -1,0 +1,8 @@
+{
+  "theme": "nord",
+  "sidebar": "hide",
+  "thinking_visibility": true,
+  "scrollbar_visible": false,
+  "diff_wrap": true,
+  "animations_enabled": true
+}

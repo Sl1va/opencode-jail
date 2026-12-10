@@ -1,0 +1,4 @@
+services:
+  opencode:
+    volumes:
+      - /local/path:/container/mount/path:rw
