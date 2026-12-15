@@ -18,6 +18,7 @@ services:
       - OPENCODE_DISABLE_MODELS_FETCH=1
       - OPENCODE_DISABLE_PROJECT_CONFIG=1
       - HOME=/home/opencode
+      - OPENCODE_DISABLE_PROJECT_CONFIG=${OPENCODE_DISABLE_PROJECT_CONFIG}
     volumes:
       - ./opencode/kv.json:/home/opencode/.local/state/opencode/kv.json:ro
       - ./opencode/opencode.json:/home/opencode/.config/opencode/opencode.json:ro
