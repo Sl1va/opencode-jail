@@ -1,2 +1,3 @@
 docker-compose.override.yml
+opencode.override.json
 .env

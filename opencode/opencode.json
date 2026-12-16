@@ -28,14 +28,6 @@
         "timeout": 1800000,
         "chunkTimeout": 600000,
         "baseURL": "http://provider-gateway/"
-      },
-      "models": {
-        "deepseek-flash": {
-          "name": "DeepSeek-Flash"
-        },
-        "deepseek-v4-pro": {
-          "name": "DeepSeek-V4-Pro"
-        }
       }
     }
   }

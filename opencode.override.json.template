@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai",
+  "provider": {
+    "gw": {
+      "models": {
+        "full-model-name": {
+          "name": "my-model-alias"
+        }
+      }
+    }
+  }
+}

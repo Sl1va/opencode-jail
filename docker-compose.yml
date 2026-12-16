@@ -18,10 +18,12 @@ services:
       - OPENCODE_DISABLE_MODELS_FETCH=1
       - OPENCODE_DISABLE_PROJECT_CONFIG=1
       - HOME=/home/opencode
+      - OPENCODE_CONFIG=/home/opencode/.config/opencode/opencode.override.json
       - OPENCODE_DISABLE_PROJECT_CONFIG=${OPENCODE_DISABLE_PROJECT_CONFIG}
     volumes:
       - ./opencode/kv.json:/home/opencode/.local/state/opencode/kv.json:ro
       - ./opencode/opencode.json:/home/opencode/.config/opencode/opencode.json:ro
+      - ./opencode.override.json:/home/opencode/.config/opencode/opencode.override.json
       - ./opencode/agents:/home/opencode/.config/opencode/agents:ro
     depends_on:
       - provider-gateway
