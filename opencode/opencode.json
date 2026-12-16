@@ -15,7 +15,9 @@
       "cmake *": "deny",
       "ctest *": "deny",
       "npm *": "deny",
-      "python *": "ask"
+      "python *": "ask",
+      "python3 *": "ask",
+      "perl *": "ask"
     }
   },
   "provider": {
