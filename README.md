@@ -70,9 +70,36 @@ Use `:ro` for read-only access and `:rw` to let the agent write. The agent can s
 
 Mounted read-only; edits apply after the container is restarted.
 
-- `opencode/opencode.json` — permission rules, compaction, and provider/model selection (the provider points at the gateway).
+- `opencode/opencode.json` — permission rules, compaction, and provider selection (the provider points at the gateway); models are defined in the override file below.
 - `opencode/agents/*.md` — agent definitions (currently `Orchestrator.md`).
 - `opencode/kv.json` — UI preferences.
+
+### Model configuration
+
+Models are not hardcoded in the repository. Define them in the gitignored `opencode.override.json`, which is loaded via `OPENCODE_CONFIG`. Copy the template and edit it:
+
+```sh
+rm -f opencode.override.json
+cp opencode.override.json.template opencode.override.json
+$EDITOR opencode.override.json
+```
+
+```json
+{
+  "$schema": "https://opencode.ai",
+  "provider": {
+    "gw": {
+      "models": {
+        "full-model-name": {
+          "name": "my-model-alias"
+        }
+      }
+    }
+  }
+}
+```
+
+Keys under `provider.gw.models` are upstream model names passed to the gateway; `name` is the alias shown in opencode. Restart the container to apply changes.
 
 ### Gateway
 
