@@ -20,10 +20,12 @@ services:
       - HOME=/home/opencode
       - OPENCODE_CONFIG=/home/opencode/.config/opencode/opencode.override.json
       - OPENCODE_DISABLE_PROJECT_CONFIG=${OPENCODE_DISABLE_PROJECT_CONFIG}
+      - OPENCODE_THEME=${OPENCODE_THEME}
     volumes:
       - ./opencode/kv.json:/home/opencode/.local/state/opencode/kv.json:ro
       - ./opencode/opencode.json:/home/opencode/.config/opencode/opencode.json:ro
       - ./opencode.override.json:/home/opencode/.config/opencode/opencode.override.json
+      - ./opencode/tui.json:/home/opencode/.config/opencode/tui.json:ro
       - ./opencode/agents:/home/opencode/.config/opencode/agents:ro
     depends_on:
       - provider-gateway
