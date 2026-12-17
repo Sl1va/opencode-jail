@@ -9,8 +9,22 @@ RUN apt-get update \
 	ca-certificates \
 	curl \
 	git \
-	ripgrep \
     && rm -rf /var/lib/apt/lists/*
+
+ARG TARGETARCH
+ARG RG_VERSION=16.0.0
+RUN case "${TARGETARCH}" in \
+        amd64|x86_64) ARCH="x86_64" ;; \
+        arm64|aarch64) ARCH="aarch64" ;; \
+        *) ARCH="${TARGETARCH:-$(uname -m)}" ;; \
+    esac \
+    && RG_DIR="ripgrep-${RG_VERSION}-${ARCH}-unknown-linux-musl" \
+    && RG_TAR="${RG_DIR}.tar.gz" \
+    && curl -fL -O "https://github.com/BurntSushi/ripgrep/releases/download/${RG_VERSION}/${RG_TAR}" \
+    && tar -xzvf "${RG_TAR}" \
+    && cp "${RG_DIR}/rg" /usr/local/bin/rg \
+    && chmod +x /usr/local/bin/rg \
+    && rm -rf "${RG_DIR}" "${RG_TAR}"
 
 RUN set -eux; \
     USER_GID=1000; while getent group "${USER_GID}" >/dev/null 2>&1; do USER_GID=$((USER_GID + 1)); done; \
