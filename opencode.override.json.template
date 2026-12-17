@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai",
-  "provider": {
+  "providers": {
     "gw": {
       "models": {
         "full-model-name": {

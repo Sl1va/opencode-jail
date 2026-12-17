@@ -70,9 +70,9 @@ Use `:ro` for read-only access and `:rw` to let the agent write. The agent can s
 
 Mounted read-only; edits apply after the container is restarted.
 
-- `opencode/opencode.json` — permission rules, compaction, and provider selection (the provider points at the gateway); models are defined in the override file below.
+- `opencode/opencode.json` — permissions, compaction, and provider selection (the provider points at the gateway); models are defined in the override file below.
 - `opencode/agents/*.md` — agent definitions (currently `Orchestrator.md`).
-- `opencode/kv.json` — UI preferences.
+- `opencode/cli.json` — CLI/UI preferences (V2 unified tui/kv config).
 
 ### Model configuration
 
@@ -87,7 +87,7 @@ $EDITOR opencode.override.json
 ```json
 {
   "$schema": "https://opencode.ai",
-  "provider": {
+  "providers": {
     "gw": {
       "models": {
         "full-model-name": {
@@ -99,7 +99,7 @@ $EDITOR opencode.override.json
 }
 ```
 
-Keys under `provider.gw.models` are upstream model names passed to the gateway; `name` is the alias shown in opencode. Restart the container to apply changes.
+Keys under `providers.gw.models` are upstream model names passed to the gateway; `name` is the alias shown in opencode. Restart the container to apply changes.
 
 ### Gateway
 
@@ -109,4 +109,4 @@ Keys under `provider.gw.models` are upstream model names passed to the gateway; 
 
 ### Build versions
 
-The base image (`ubuntu:26.10`), `NODE_RELEASE`, and the `opencode-ai` version are set in the `Dockerfile`. The image tag (`ubuntu-opencode-el`) is defined in `build.sh` and referenced by `docker-compose.yml`.
+The base image (`ubuntu:26.10`), `NODE_RELEASE`, and the `@opencode/cli` version are set in the `Dockerfile`. The image tag (`ubuntu-opencode-el`) is defined in `build.sh` and referenced by `docker-compose.yml`.

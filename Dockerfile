@@ -36,6 +36,6 @@ RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | b
     && nvm alias default ${NODE_RELEASE}
 ENV PATH="/home/opencode/.nvm/versions/node/${NODE_RELEASE}/bin:${PATH}"
 
-RUN npm install -g opencode-ai@1.19.6
+RUN npm install -g @opencode/cli@2.6.1
 
 USER opencode

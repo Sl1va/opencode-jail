@@ -4,27 +4,25 @@
     "auto": true,
     "keep": {
       "tokens": 30000
-     },
-    "buffer": 20000,
+    },
+    "buffer": 20000
   },
-  "permission": {
-    "*": "allow",
-    "bash": {
-      "*": "allow",
-      "rm *": "deny",
-      "cmake *": "deny",
-      "ctest *": "deny",
-      "npm *": "deny",
-      "python *": "ask",
-      "python3 *": "ask",
-      "perl *": "ask"
-    }
-  },
-  "provider": {
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "rm *", "effect": "deny" },
+    { "action": "shell", "resource": "cmake *", "effect": "deny" },
+    { "action": "shell", "resource": "ctest *", "effect": "deny" },
+    { "action": "shell", "resource": "npm *", "effect": "deny" },
+    { "action": "shell", "resource": "python *", "effect": "ask" },
+    { "action": "shell", "resource": "python3 *", "effect": "ask" },
+    { "action": "shell", "resource": "perl *", "effect": "ask" }
+  ],
+  "providers": {
     "gw": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "GW",
-      "options": {
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
         "timeout": 1800000,
         "chunkTimeout": 600000,
         "baseURL": "http://provider-gateway/"
