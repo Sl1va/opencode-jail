@@ -4,7 +4,9 @@ include:
 
 services:
   opencode:
-    build: .
+    build:
+      args:
+        BASE_IMAGE: ${BASE_IMAGE}
     restart: unless-stopped
     tty: true
     stdin_open: true

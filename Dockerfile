@@ -1,4 +1,6 @@
-FROM ubuntu:26.10
+# check=skip=InvalidDefaultArgInFrom
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
 
 WORKDIR /workspace
 

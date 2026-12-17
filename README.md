@@ -36,6 +36,7 @@ A sandboxed Docker environment that runs the opencode coding agent with filesyst
 | Name | Required | Example | Purpose |
 |------|----------|---------|---------|
 | `COMPOSE_PROJECT_NAME` | No | `opencode-personal` | Compose project name; prefixes created resources. |
+| `BASE_IMAGE` | Yes | `ubuntu:26.10` | Docker base image used for the build. Must be set (e.g., `ubuntu:26.10`); passed as a build arg to `Dockerfile`. No default; the build fails if unset. |
 | `GATEWAY_ALLOWED_CIDR` | Yes | `10.42.42.0/24` | Drives both the internal network subnet and the gateway allow-list. No default; startup fails if unset. |
 | `API_PROVIDER_HOST` | Yes | `api.deepseek.com` | Upstream provider hostname. |
 | `API_PROVIDER_PATH` | Yes | `v1/` | Path prefix prepended by the gateway; include the trailing slash. |
@@ -109,4 +110,4 @@ Keys under `providers.gw.models` are upstream model names passed to the gateway;
 
 ### Build versions
 
-The base image (`ubuntu:26.10`), `NODE_RELEASE`, and the `@opencode/cli` version are set in the `Dockerfile`. The image tag (`ubuntu-opencode-el`) is defined in `build.sh` and referenced by `docker-compose.yml`.
+The base image is configured via the required `BASE_IMAGE` environment variable (for example, `ubuntu:26.10`), which `docker-compose.yml` passes as a build arg to the `Dockerfile`. There is no built-in default, so the build fails if `BASE_IMAGE` is unset. `NODE_RELEASE` and the `@opencode/cli` version are set in the `Dockerfile`. The image tag (`ubuntu-opencode-el`) is defined in `build.sh` and referenced by `docker-compose.yml`.
