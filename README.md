@@ -16,6 +16,7 @@ A sandboxed Docker environment that runs the opencode coding agent with filesyst
    cp env.template .env
    $EDITOR .env
    ```
+   It is recommended to run `id -g` to retrieve the local user group and set `UID` accordingly in `.env`.
 2. Build the agent image:
    ```sh
    ./build.sh
@@ -36,8 +37,9 @@ A sandboxed Docker environment that runs the opencode coding agent with filesyst
 | Name | Required | Example | Purpose |
 |------|----------|---------|---------|
 | `COMPOSE_PROJECT_NAME` | No | `opencode-personal` | Compose project name; prefixes created resources. |
-| `BASE_IMAGE` | Yes | `ubuntu:26.10` | Docker base image used for the build. Must be set (e.g., `ubuntu:26.10`); passed as a build arg to `Dockerfile`. No default; the build fails if unset. |
-| `GATEWAY_ALLOWED_CIDR` | Yes | `10.42.42.0/24` | Drives both the internal network subnet and the gateway allow-list. No default; startup fails if unset. |
+| `BASE_IMAGE` | Yes | `ubuntu:26.10` | Docker base image used for the build; passed as a build arg to `Dockerfile`. |
+| `UID` | No | `1000` | User ID for the `opencode` user created in the image; passed as a build arg to `Dockerfile`. |
+| `GATEWAY_ALLOWED_CIDR` | Yes | `10.42.42.0/24` | Drives both the internal network subnet and the gateway allow-list. |
 | `API_PROVIDER_HOST` | Yes | `api.deepseek.com` | Upstream provider hostname. |
 | `API_PROVIDER_PATH` | Yes | `v1/` | Path prefix prepended by the gateway; include the trailing slash. |
 | `API_PROVIDER_PORT` | Yes | `443` | Upstream provider port. |
