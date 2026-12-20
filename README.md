@@ -5,7 +5,6 @@ A sandboxed Docker environment that runs the opencode coding agent with filesyst
 ## Prerequisites
 
 - Docker Engine with Compose v2 (`docker compose`).
-- Bash (to run `build.sh`).
 - A provider API token, plus its host, path, and port.
 
 ## Build and run
@@ -17,15 +16,11 @@ A sandboxed Docker environment that runs the opencode coding agent with filesyst
    $EDITOR .env
    ```
    It is recommended to run `id -u` to retrieve the local user and set `UID` accordingly in `.env`.
-2. Build the agent image:
+2. Build the image and start the stack:
    ```sh
-   ./build.sh
+   docker compose up --build -d
    ```
-3. Start the stack:
-   ```sh
-   docker compose up -d
-   ```
-4. Open a shell in the agent container:
+3. Open a shell in the agent container:
    ```sh
    docker compose exec opencode bash
    ```
@@ -110,6 +105,6 @@ Keys under `providers.gw.models` are upstream model names passed to the gateway;
 - Upstream TLS verification is on against the system trust bundle, including any custom CAs.
 - Timeouts and `worker_connections` are tunable in `gateway/nginx/nginx.conf`.
 
-### Build versions
+### Network whitelist
 
-The base image is configured via the required `BASE_IMAGE` environment variable (for example, `ubuntu:26.10`), which `docker-compose.yml` passes as a build arg to the `Dockerfile`. There is no built-in default, so the build fails if `BASE_IMAGE` is unset. `NODE_RELEASE` and the `@opencode/cli` version are set in the `Dockerfile`. The image tag (`ubuntu-opencode-el`) is defined in `build.sh` and referenced by `docker-compose.yml`.
+An optional network whitelist controls external network access; add allowed destinations to `network_whitelist` (a template is provided at `network_whitelist.template`).
