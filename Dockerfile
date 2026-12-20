@@ -26,11 +26,8 @@ RUN case "${TARGETARCH}" in \
     && chmod +x /usr/local/bin/rg \
     && rm -rf "${RG_DIR}" "${RG_TAR}"
 
-RUN set -eux; \
-    USER_GID=1000; while getent group "${USER_GID}" >/dev/null 2>&1; do USER_GID=$((USER_GID + 1)); done; \
-    USER_UID=1000; while getent passwd "${USER_UID}" >/dev/null 2>&1; do USER_UID=$((USER_UID + 1)); done; \
-    groupadd --gid "${USER_GID}" opencode; \
-    useradd --uid "${USER_UID}" --gid "${USER_GID}" --create-home --shell /bin/bash opencode
+ARG UID=1000
+RUN useradd --uid "${UID}" --create-home --shell /bin/bash opencode
 
 RUN mkdir -p \
 	/home/opencode/.config/opencode/agents \
@@ -54,4 +51,3 @@ ENV PATH="/home/opencode/.nvm/versions/node/${NODE_RELEASE}/bin:${PATH}"
 
 RUN npm install -g @opencode/cli@2.6.1
 
-USER opencode

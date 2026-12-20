@@ -7,6 +7,7 @@ services:
     build:
       args:
         BASE_IMAGE: ${BASE_IMAGE}
+        UID: ${UID}
     restart: unless-stopped
     tty: true
     stdin_open: true
