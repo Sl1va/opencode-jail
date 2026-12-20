@@ -16,7 +16,7 @@ A sandboxed Docker environment that runs the opencode coding agent with filesyst
    cp env.template .env
    $EDITOR .env
    ```
-   It is recommended to run `id -g` to retrieve the local user group and set `UID` accordingly in `.env`.
+   It is recommended to run `id -u` to retrieve the local user and set `UID` accordingly in `.env`.
 2. Build the agent image:
    ```sh
    ./build.sh
