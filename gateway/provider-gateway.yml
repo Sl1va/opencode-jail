@@ -1,10 +1,14 @@
 services:
-  provider-gateway:
+  provider-gateway-br:
     image: nginx:stable-alpine
     restart: unless-stopped
     networks:
-      - internal
-      - external
+      internal:
+        aliases:
+          - provider-gateway
+      external:
+        aliases:
+          - provider-gateway.external
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf.template:ro
       - ./nginx/entrypoint.sh:/entrypoint.sh:ro
@@ -18,12 +22,4 @@ services:
       - GATEWAY_ALLOWED_CIDR=${GATEWAY_ALLOWED_CIDR}
     entrypoint: ["/bin/sh", "/entrypoint.sh"]
 
-networks:
-  internal:
-    internal: true
-    ipam:
-      config:
-        - subnet: "${GATEWAY_ALLOWED_CIDR}"
-  external:
-    driver: bridge
 

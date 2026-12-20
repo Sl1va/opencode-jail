@@ -1,0 +1,24 @@
+# GOST Outbound Whitelist
+# Add one allowed destination per line below. All other traffic is blocked.
+
+# Domains
+# example.com               # exact domain only
+# *.example.com             # subdomains only
+# .example.com              # root domain + all subdomains
+
+# IPs
+# 1.1.1.1                   # single IPv4
+# 2606:4700:4700::1111      # single IPv6
+# 172.20.0.1-172.20.0.255   # IP range
+
+# Networks (ports not supported on CIDR)
+# 10.0.0.0/8                # IPv4 CIDR
+# 2001:db8::/32             # IPv6 CIDR
+
+# With Ports (domains, wildcards, and single IPs only)
+# .example.com:443
+# *.example.com:8000-9000
+# 192.168.1.50:80
+
+# --- Add your rules below ---
+

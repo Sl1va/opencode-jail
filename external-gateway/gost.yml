@@ -1,0 +1,20 @@
+services:
+  - name: socks5-proxy
+    addr: ":1080"
+    bypasses:
+      - outbound-whitelist
+      - service-whitelist
+    handler:
+      type: socks5
+    listener:
+      type: tcp
+
+bypasses:
+  - name: outbound-whitelist
+    whitelist: true
+    file:
+      path: /network_whitelist
+  - name: service-whitelist
+    whitelist: true
+    matchers:
+      - "provider-gateway:80"

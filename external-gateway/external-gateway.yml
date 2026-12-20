@@ -1,0 +1,11 @@
+services:
+  external-gateway:
+    build: .
+    restart: unless-stopped
+    networks:
+      - internal
+      - external
+    volumes:
+      - ./gost.yml:/gost.yml:ro
+      - ../network_whitelist:/network_whitelist:ro
+    entrypoint: ["/usr/local/bin/gost", "-C", "/gost.yml"]

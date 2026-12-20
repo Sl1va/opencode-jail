@@ -1,3 +1,4 @@
 docker-compose.override.yml
 opencode.override.json
+network_whitelist
 .env

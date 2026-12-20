@@ -1,6 +1,7 @@
 include:
   - path: ./gateway/provider-gateway.yml
     env_file: .env
+  - path: ./external-gateway/external-gateway.yml
 
 services:
   opencode:
@@ -30,4 +31,14 @@ services:
       - ./opencode.override.json:/home/opencode/.config/opencode/opencode.override.json:ro
       - ./opencode/agents:/home/opencode/.config/opencode/agents:ro
     depends_on:
-      - provider-gateway
+      - provider-gateway-br
+      - external-gateway
+
+networks:
+  internal:
+    internal: true
+    ipam:
+      config:
+        - subnet: "${GATEWAY_ALLOWED_CIDR}"
+  external:
+    driver: bridge
