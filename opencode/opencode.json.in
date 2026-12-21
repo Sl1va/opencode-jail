@@ -25,7 +25,7 @@
       "settings": {
         "timeout": 1800000,
         "chunkTimeout": 600000,
-        "baseURL": "http://provider-gateway/"
+        "baseURL": "http://$PROVIDER_GW_IP/"
       }
     }
   }

@@ -25,9 +25,10 @@ services:
       - OPENCODE_CONFIG=/home/opencode/.config/opencode/opencode.override.json
       - OPENCODE_DISABLE_PROJECT_CONFIG=${OPENCODE_DISABLE_PROJECT_CONFIG}
       - OPENCODE_CLI_CONFIG_CONTENT={"theme":{"name":"${OPENCODE_THEME}","mode":"dark"}}
+      - GATEWAY_ALLOWED_CIDR=${GATEWAY_ALLOWED_CIDR}
     volumes:
       - ./opencode/cli.json:/home/opencode/.config/opencode/cli.json:ro
-      - ./opencode/opencode.json:/home/opencode/.config/opencode/opencode.json:ro
+      - ./opencode/opencode.json.in:/home/opencode/.config/opencode/opencode.json.in:ro
       - ./opencode.override.json:/home/opencode/.config/opencode/opencode.override.json:ro
       - ./opencode/agents:/home/opencode/.config/opencode/agents:ro
     depends_on:
