@@ -66,8 +66,7 @@ COPY ./proxychains.conf.in /etc/proxychains.conf.in
 
 RUN npm install -g @opencode/cli@2.6.1
 
-RUN find /usr/lib -name libc.so 2>/dev/null | head -n1 \
-    | xargs -I LIBC cp LIBC /home/opencode/proxychains/lib/libproxychains4.so.ready
+RUN gcc -x c -shared -fPIC -o /home/opencode/proxychains/lib/libproxychains4.so.ready /dev/null
 ENV LD_PRELOAD="/home/opencode/proxychains/lib/libproxychains4.so.ready"
 
 COPY --chmod=0755 ./entrypoint.sh /usr/bin/entrypoint.sh
