@@ -14,6 +14,8 @@
     { "action": "shell", "resource": "cmake *", "effect": "deny" },
     { "action": "shell", "resource": "ctest *", "effect": "deny" },
     { "action": "shell", "resource": "npm *", "effect": "deny" },
+    { "action": "webfetch", "resource": "*", "effect": "deny" },
+    { "action": "browser", "resource": "*", "effect": "deny" },
     { "action": "shell", "resource": "python *", "effect": "ask" },
     { "action": "shell", "resource": "python3 *", "effect": "ask" },
     { "action": "shell", "resource": "perl *", "effect": "ask" }
